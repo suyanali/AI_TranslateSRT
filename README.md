@@ -102,7 +102,7 @@ python transcribe_pro_gui_v2_84.py
 
 1. 選擇來源的影音檔 
 2. 填入 API Key 
-3. 確認使用的gemini api model（強烈建議models/gemini-2.5-pro以上模型）
+3. 確認使用的gemini api model（強烈建議~~models/gemini-2.5-pro(已下架)~~ models/gemini-4-hydrogen以上模型，不過近期gemini-4-hydrogen塞車嚴重，付費模型gemini-4-neon更佳）
 4. 進階設定中選擇要翻譯成的語言，根據要翻譯成的語言填寫一行平均字幕字數(例如 中文為16字元) 
 5. 指定翻譯的名稱（例如角色名字、地名、專有名詞）
 6. 設定區段清單，預設會自動加入整部影片，若只需要部分內容，可刪除整部影片後新增需要的區段。 ps 時間點不要設的過於精準，ffmepg切檔時會有微小誤差。  
@@ -150,10 +150,10 @@ python transcribe_pro_gui_v2_84.py
 
    *   **API Key**：您的 Google API 金鑰。若留空，，程式會嘗試從系統環境變數讀取。  
 
-   *   **模型名稱**：使用的 Gemini 模型，預設為 `models/gemini-2.5-pro`。可建議至少使用 `gemini-2.5-pro` 或` gemini-2.5-flash`，其中 2.5-pro 效果最佳，低階模型品質較差。  ps 筆者使用gemini-2.5-pro轉錄約2小時46分鐘影片約花費新台幣86元。
+   *   **模型名稱**：使用的 Gemini 模型，預設為 `models/gemini-2.5-pro`。可建議至少使用 `gemini-4-hydrogen` 或`gemini-4-neon`，其中 gemini-4-neon 效果最佳，低階模型品質較差。  ps 筆者使用已下架的gemini-2.5-pro轉錄約2小時46分鐘影片約花費新台幣86元。
        *   若使用者有訂閱Google AI Pro，可以到Google Developer program 每個月領取10美金抵用金，可用於抵扣api費用。
 	*   **分段時長 (秒)**：影片會被切分為小段處理。預設為 600 秒（10 分鐘）  
-       ⚠️ 若設定過長，語音轉文字容易失敗，建議保持預設值。  
+       ⚠️ 若設定過長，語音轉文字容易失敗，建議保持預設值或更低秒數。  
    *   **暫存資料夾**：用於存放處理中的音訊片段，預設會在主程式資料夾內建立 temp 資料夾。**並且後續不會自動刪除裡面的分割檔**，當使用者確定不會再次使用時可自行刪除。
 
 ---
@@ -246,7 +246,7 @@ python transcribe_pro_gui_v2_84.py
 
 本工具需要 Google API Key 才能運作。
 1. **如何取得？** 請前往 [Google AI Studio](https://aistudio.google.com/app/apikey) 網站，登入您的 Google 帳號，右上角Create API Key→隨意選擇一個projects→即可建立免費的 API 金鑰→注意須馬上複製key，並且不要隨意告知他人。**Usage&Billing**裡面關注**Request Count per Day**，**注意每日要求數 (RPD)上限**，系統會在太平洋時間午夜重設。
-2. **費用**：Gemini API 提供免費的使用額度，可觀看官方[頻率限制說明](https://ai.google.dev/gemini-api/docs/rate-limits?hl=zh-tw) ，**gemini-2.5-flash免費方案每日要求數 (RPD)上限為20(此限制可能隨 Google 調整，請以官方公告為準)**。 **但是!!** 不要每天用到極限，筆者用個幾天高額度就被限制不能用了，得過幾天都不用他才可再用
+2. **費用**：Gemini API 提供免費的使用額度，可觀看官方[頻率限制說明](https://ai.google.dev/gemini-api/docs/rate-limits?hl=zh-tw) 
 3. **付費api申請請自行搜尋如何設定帳單，若使用者有訂閱Google AI Pro，可以到Google Developer program 每個月領取10美金抵用金，可用於抵扣api費用。 **
 
    ![](https://imgur.com/T2rIITQ.png)
